@@ -33,6 +33,9 @@ main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 nav { height: 92px; display: flex; align-items: center; justify-content: space-between; }
 .brand { color: inherit; text-decoration: none; font-family: "Fraunces", serif; font-size: 20px; display: flex; gap: 9px; align-items: center; }
 .brand-mark { color: var(--peach); font-size: 23px; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.text-button, .link-button { border: 0; background: transparent; color: inherit; font: 600 12px "DM Sans", sans-serif; cursor: pointer; }
+.text-button { border-bottom: 1px solid var(--line); padding: 8px 2px; }
 .icon-button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; font-size: 18px; }
 
 .hero { padding: 48px 0 54px; }
@@ -51,24 +54,29 @@ h1 em { color: var(--sage-dark); font-weight: 500; }
 .add-button:hover { transform: rotate(90deg); }
 .progress-track { height: 3px; background: var(--line); margin: 24px 0 12px; overflow: hidden; }
 .progress-fill { height: 100%; width: 0; background: var(--sage-dark); transition: width .5s ease; }
+.ritual-filters { display: flex; gap: 5px; margin-top: 16px; }
+.ritual-filters button { border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: 12px "DM Sans", sans-serif; padding: 5px 9px; cursor: pointer; }
+.ritual-filters button.active { background: var(--ink); color: var(--paper); }
 
 .ritual-list { display: grid; }
-.ritual { display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; align-items: center; min-height: 65px; border-bottom: 1px solid var(--line); }
+.ritual { display: grid; grid-template-columns: 28px 1fr auto auto; gap: 14px; align-items: center; min-height: 65px; border-bottom: 1px solid var(--line); }
 .ritual:last-child { border-bottom: 0; }
 .check { width: 23px; height: 23px; border: 1.5px solid var(--sage); border-radius: 50%; background: transparent; cursor: pointer; color: white; display: grid; place-items: center; padding: 0; }
 .ritual.done .check { background: var(--sage); }
 .ritual.done .ritual-name { text-decoration: line-through; color: var(--muted); }
 .ritual-name { font-family: "Fraunces", serif; font-size: 18px; }
+.category { color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .remove { border: 0; background: transparent; color: var(--muted); cursor: pointer; opacity: 0; font-size: 18px; }
 .ritual:hover .remove { opacity: 1; }
 
-.add-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 14px; }
+.add-form { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-top: 14px; }
 .add-form[hidden] { display: none; }
 .add-form input { border: 0; border-bottom: 1px solid var(--sage); background: transparent; padding: 10px 4px; color: inherit; font: inherit; outline: 0; }
+.add-form select { border: 1px solid var(--line); background: var(--paper); color: inherit; border-radius: 15px; padding: 0 8px; }
 .add-form button { border: 0; background: var(--ink); color: var(--paper); border-radius: 18px; padding: 0 16px; cursor: pointer; }
 
 aside { display: grid; gap: 22px; }
-.streak-card, .reflection-card { border-radius: 16px; padding: 24px; }
+.streak-card, .mood-card, .reflection-card { border-radius: 16px; padding: 24px; }
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 18px 0 15px; }
 .day { text-align: center; color: var(--muted); font-size: 9px; }
 .day-dot { width: 100%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; margin-top: 7px; display: block; }
@@ -77,8 +85,38 @@ aside { display: grid; gap: 22px; }
 .streak-copy { font-family: "Fraunces", serif; line-height: 1.45; margin: 0; }
 .streak-copy strong { font-size: 18px; }
 .streak-copy span { color: var(--muted); font-family: "DM Sans", sans-serif; font-size: 12px; }
+.moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.moods button { border: 1px solid var(--line); background: transparent; border-radius: 50%; aspect-ratio: 1; font-size: 19px; cursor: pointer; filter: grayscale(.5); transition: .2s; }
+.moods button:hover, .moods button.active { filter: none; transform: translateY(-3px); border-color: var(--peach); background: rgba(220,169,141,.12); }
 .reflection-card p:not(.section-label) { font-family: "Fraunces", serif; font-size: 18px; line-height: 1.35; }
 textarea { width: 100%; resize: none; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; font: 14px "DM Sans", sans-serif; outline: 0; padding: 8px 0; }
+
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+.focus-card, .insight-card, .history-card { background: var(--card); border: 1px solid rgba(217,212,199,.8); box-shadow: var(--shadow); border-radius: 16px; padding: 24px; }
+.focus-card { grid-column: 1; display: flex; align-items: center; justify-content: space-between; }
+.focus-card h2 { font: 500 24px "Fraunces", serif; margin: 8px 0 0; }
+.timer { display: grid; grid-template-columns: auto auto; align-items: center; gap: 8px; }
+.timer > span { grid-column: 1 / -1; font: 500 32px "Fraunces", serif; text-align: right; }
+.timer button { border: 0; background: var(--ink); color: var(--paper); border-radius: 18px; padding: 8px 14px; cursor: pointer; }
+.timer .timer-reset { background: transparent; color: var(--muted); padding: 8px 4px; }
+.insight-card blockquote { font: 500 21px/1.35 "Fraunces", serif; margin: 14px 0 18px; }
+.history-card { grid-column: 1 / -1; }
+.history-heading { display: flex; justify-content: space-between; align-items: end; }
+.history-subtitle { color: var(--muted); margin: 0; font-size: 13px; }
+.history-heading strong { font: 500 16px "Fraunces", serif; }
+.calendar { display: grid; grid-template-columns: repeat(28, 1fr); gap: 5px; margin-top: 18px; }
+.calendar-day { aspect-ratio: 1; border-radius: 3px; background: var(--line); }
+.calendar-day.done { background: var(--sage); }
+.calendar-day.today { outline: 2px solid var(--peach); outline-offset: 2px; }
+
+.stats-panel { position: fixed; z-index: 5; right: 18px; top: 18px; width: min(420px, calc(100% - 36px)); background: var(--ink); color: var(--paper); border-radius: 18px; padding: 28px; box-shadow: 0 24px 70px rgba(0,0,0,.25); transform: translateY(-130%); transition: transform .35s; }
+.stats-panel.open { transform: translateY(0); }
+.close-panel { float: right; border: 0; background: transparent; color: inherit; font-size: 24px; cursor: pointer; }
+.stats-panel .section-label { color: var(--paper); opacity: .65; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 25px; }
+.stat-grid div { display: grid; gap: 4px; }
+.stat-grid strong { font: 500 32px "Fraunces", serif; }
+.stat-grid span { font-size: 11px; opacity: .7; }
 
 footer { height: 120px; display: flex; align-items: end; justify-content: space-between; padding-bottom: 28px; color: var(--muted); font-size: 12px; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 20px; font-size: 13px; opacity: 0; transition: .3s; pointer-events: none; }
@@ -93,10 +131,15 @@ body.evening { --paper: #202b27; --ink: #eee9dc; --muted: #abaea5; --card: rgba(
   h1 { font-size: clamp(46px, 14vw, 68px); }
   .dashboard { grid-template-columns: 1fr; }
   aside { grid-template-columns: 1fr 1fr; }
+  .extras { grid-template-columns: 1fr; }
+  .focus-card, .insight-card, .history-card { grid-column: 1; }
 }
 
 @media (max-width: 520px) {
   aside { grid-template-columns: 1fr; }
   .ritual-card { padding: 22px 18px; }
   .hero { padding-top: 28px; }
+  .text-button { display: none; }
+  .focus-card { align-items: start; gap: 18px; }
+  .calendar { grid-template-columns: repeat(14, 1fr); }
 }

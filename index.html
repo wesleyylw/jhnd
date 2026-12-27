@@ -18,7 +18,10 @@
         <span class="brand-mark">✦</span>
         Tiny Rituals
       </a>
-      <button class="icon-button" id="themeButton" aria-label="Toggle evening mode">☾</button>
+      <div class="nav-actions">
+        <button class="text-button" id="statsButton">My progress</button>
+        <button class="icon-button" id="themeButton" aria-label="Toggle evening mode">☾</button>
+      </div>
     </nav>
 
     <section class="hero">
@@ -38,10 +41,21 @@
         </div>
 
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="ritual-filters" id="ritualFilters" aria-label="Filter rituals">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="open">Open</button>
+          <button data-filter="done">Done</button>
+        </div>
         <div class="ritual-list" id="ritualList"></div>
 
         <form class="add-form" id="addForm" hidden>
           <input id="ritualInput" maxlength="48" placeholder="Name a tiny ritual..." aria-label="New ritual name">
+          <select id="ritualCategory" aria-label="Category">
+            <option>Mind</option>
+            <option>Body</option>
+            <option>Home</option>
+            <option>Joy</option>
+          </select>
           <button type="submit">Add</button>
         </form>
       </div>
@@ -53,12 +67,63 @@
           <p class="streak-copy"><strong id="streakCount">0 day streak</strong><br><span id="streakMessage">A fresh start is a good start.</span></p>
         </div>
 
+        <div class="mood-card">
+          <p class="section-label">HOW IS TODAY FEELING?</p>
+          <div class="moods" id="moods">
+            <button data-mood="heavy" aria-label="Heavy">🌧️</button>
+            <button data-mood="low" aria-label="Low">🌥️</button>
+            <button data-mood="steady" aria-label="Steady">🌤️</button>
+            <button data-mood="bright" aria-label="Bright">☀️</button>
+          </div>
+        </div>
+
         <div class="reflection-card">
           <p class="section-label">A QUICK REFLECTION</p>
           <p id="prompt">What feels lighter than it did yesterday?</p>
           <textarea id="reflection" rows="3" placeholder="A word or a few..." aria-label="Daily reflection"></textarea>
         </div>
       </aside>
+    </section>
+
+    <section class="extras">
+      <div class="focus-card">
+        <div>
+          <p class="section-label">ONE SMALL FOCUS</p>
+          <h2 id="timerLabel">Take 5 minutes for you.</h2>
+        </div>
+        <div class="timer">
+          <span id="timer">05:00</span>
+          <button id="timerButton">Start</button>
+          <button class="timer-reset" id="timerReset" aria-label="Reset timer">↺</button>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <p class="section-label">TODAY'S NOTE</p>
+        <blockquote id="dailyQuote">“The little things? The little moments? They aren’t little.”</blockquote>
+        <button class="link-button" id="newQuote">Another note →</button>
+      </div>
+
+      <div class="history-card">
+        <div class="history-heading">
+          <div>
+            <p class="section-label">YOUR RHYTHM</p>
+            <p class="history-subtitle">Last 28 days</p>
+          </div>
+          <strong id="completeDays">0 complete days</strong>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </div>
+    </section>
+
+    <section class="stats-panel" id="statsPanel" aria-hidden="true">
+      <button class="close-panel" id="closeStats" aria-label="Close progress">×</button>
+      <p class="section-label">YOUR PROGRESS</p>
+      <div class="stat-grid">
+        <div><strong id="statStreak">0</strong><span>day streak</span></div>
+        <div><strong id="statDone">0</strong><span>rituals done today</span></div>
+        <div><strong id="statTotal">0</strong><span>complete days</span></div>
+      </div>
     </section>
 
     <footer>
